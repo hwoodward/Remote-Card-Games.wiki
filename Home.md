@@ -4,4 +4,4 @@ Welcome to the Remote-Card-Games wiki!
 There are a couple of things you might be here for:
 * To learn how to run this, the README should have instructions
 * To learn how to play Hand and Foot on this app (both app usage and the rule variants for Hand and Foot this app uses) see  [Gameplay](Gameplay)
-* To see how this app is designed without reading ALL the code see [Design](App Architecture)
+* To see how this app is designed without reading ALL the code see [Architecture](Architecture)
