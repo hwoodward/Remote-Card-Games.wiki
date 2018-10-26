@@ -5,14 +5,6 @@
 ## Overview
 
 Note: someone should probably split this up into a few more pages.
-#### Model for cards 
-Each card has unique:: deck #, card number (1-13 + J) and suit.
-Game and possibly number of users will define:
-1. number of decks
-1. include jokers?
-1. any other oddities?  (e.g. some games don't use a full deck).
-
-"Designer" will choose visual design -- font, face cards, back.  Does back depend on deck# ?
 
 #### Communications API documentation
 * Server to Client - TODO
@@ -85,8 +77,17 @@ Things we will need to persist:
 * next round number
 
 ### Helper types used to pass data around
-1. Card
+#### Cards 
     1. has a character and a suit
     2. has a corresponding image for the client to display
-    3. has a score value
-    4. has a type (natural, wild, or three)
+    3. optionally:
+        1. deck # (so we can give each deck a unique back)
+
+Each card has unique:: deck #, card number (1-13 + J) and suit.
+
+Game and possibly number of users will define:
+1. number of decks
+1. include jokers?
+1. any other oddities?  (e.g. some games don't use a full deck).
+
+"Designer" will choose visual design -- font, face cards, back.  Does back depend on deck# ?
