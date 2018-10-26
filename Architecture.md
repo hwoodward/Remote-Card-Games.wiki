@@ -1,34 +1,27 @@
 ### This design doc is not yet finalized or complete, as specific features get fleshed out they should be documented here.
 ### If an implemented feature is not documented here please let us know by opening an issue
 
-
 ## Overview
-
-Note: someone should probably split this up into a few more pages.
+**A note on terminology:** A **Client** is the client side program that is used by a single person to play the game, it has functions and does specific programmatic things. A **Player** is a person playing the game using a client, they take game and real world input actions like clicking a button or choosing a discard.
 
 #### Communications API documentation
-* Server to Client - TODO
-* Client to Server - TODO
+* [Server to Client](Server_API)
+* [Client to Server](Client_API)
 
 ### Server components
+A quick list of the components is below, for full design see the [Server Design](Server_Design)
 
-#### The Draw Pile - 'deck'
-* Server sets one up at the start of the game
-1. Takes in configuration information to establish number of decks and what cards are to be used in game.
-2. Generates a randomly shuffled Stack data structure of cards
-3. Pops off cards for draws
+* The Draw Pile
+Server sets one up at the start of the game and gives out cards when players draw
 
-#### The Discard pile
-* Server sets one up at the start of the game
-1. Tracked as a Stack data structure of 'cards'
-2. Cards pushed on when discarded
-3. When pile is picked up cards are popped off
+* The Discard pile
+Server sets one up at the start of the game and adds cards when players discard, provides cards off the top when a player picks up the pile.
 
-#### Clients/Players and Turn order
-#### Scores from previous rounds
-#### Current set of melded cards per player (whats visible right now to everyone)
+* Clients and Turn order
+Keeps an array of clients and players take their turns in the order their clients appear in this array
 
-#### TODO: add other stuff
+*Current set of visible cards
+All the cards melded by each player and the top card of the discard pile are all broadcast to each player so they know whats going on in the game.
 
 ### Client components
 
