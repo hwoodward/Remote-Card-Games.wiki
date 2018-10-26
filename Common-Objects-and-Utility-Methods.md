@@ -8,6 +8,10 @@ These are objects and methods shared by the client and server. They are mostly b
 3. optionally:
     1. deck # (so we can give each deck a unique back)
 
+### How to keep track of meld groups?
+We need a specified format for keeping groups together so we know which wilds are with what sets and can more easily tell if something is a canasta
+* Leaning towards just making a set of sets which python handles pretty smoothly
+
 ### Game Rules
 Specify a lot of things that might change between games
 
