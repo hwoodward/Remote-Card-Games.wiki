@@ -4,6 +4,9 @@ This defines the objects a client uses to track the state of the player it repre
 ### Player name
 * we want to use unique display names instead of IPs to track players so we can see whose playing
 
+### Active State
+Need to track when a client is active so a player doesn't go out of turn.
+
 #### Hand (and Foot)
 client is responsible for tracking what cards a player currently has, and knowing when to go from hand to foot and when a player is actually out (vs going "Zephod")
 
