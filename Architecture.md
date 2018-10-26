@@ -78,10 +78,10 @@ Things we will need to persist:
 
 ### Helper types used to pass data around
 #### Cards 
-    1. has a character and a suit
-    2. has a corresponding image for the client to display
-    3. optionally:
-        1. deck # (so we can give each deck a unique back)
+1. has a character and a suit
+2. has a corresponding image for the client to display
+3. optionally:
+    1. deck # (so we can give each deck a unique back)
 
 Each card has unique:: deck #, card number (1-13 + J) and suit.
 
