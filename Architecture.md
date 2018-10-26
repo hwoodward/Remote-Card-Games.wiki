@@ -24,19 +24,17 @@ Keeps an array of clients and players take their turns in the order their client
 All the cards melded by each player and the top card of the discard pile are all broadcast to each player so they know whats going on in the game.
 
 ### Client components
+* Player name
+we want to use unique display names instead of ips to track players so we can see whose playing
 
-### Player name
-* we want to use unique display names instead of ips to track players so we can see whose playing
+* Hand (and Foot)
+client is responsible for tracking a player's private information (such as hand) and using it to determine things like when they have gone out.
 
-#### Hand (and Foot)
-client is responsible for tracking when to go from hand to foot and when a player is actually out (vs going "Zephod")
+* Current visible cards for display
+provided by server, but needs to be kept in memory for display
 
-#### Player's Melded cards
+* Player's Melds
 client is in charge of enforcing the rules on all melds a player makes before reporting them to the server
-
-#### Current visible cards for display
-* provided by server, but need to keep in memory to display
-
 
 ### Events that happen in a turn
 None of these actions are implemented and none of the communications are defined in the API
@@ -70,19 +68,8 @@ Things we will need to persist:
 * next round number
 
 ### Helper types used to pass data around
-#### Cards 
-1. has a character and a suit
-2. has a corresponding image for the client to display
-    1. "Designer" will choose visual design -- font, face cards, back.
-3. optionally:
-    1. deck # (so we can give each deck a unique back)
+* Cards
+holder object which is passed around to represent cards (specific enough to translate to an image)
 
-Game and possibly number of users will define:
-1. number of decks
-1. include jokers?
-1. point value of cards.
-1. any other oddities? <br>
-For example, in hand and foot:
-    1. threes cannot meld, 
-    1. twos and jokers are wild, 
-In other games not all cards are even present (they don't use a full deck).
+* Rules
+this specifies all the information that might be different between games and has lots of helper functions that take in a set of cards. Things like checking if a meld is valid and computing scores.
