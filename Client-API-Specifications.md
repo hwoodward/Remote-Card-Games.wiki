@@ -4,19 +4,20 @@ This lists the calls the client knows how to receive. Any other calls will promp
 API calls are passed on a connection between the server and client using JSON format, so the name is specified in quotes in the code exactly as it appears here.
 
 Format of this doc:
-> value for the action key
+> **value for the action key**
 > * other data to include in the json (in key - value pairs)
 >notes on call use
 
-newCards
+**newCards**
 * cards: list of cards to add to hand
-called to pass drawn cards, may be used in dealing (feet could cause a problem)
 
-startOfTurn
-* NO DATA
-called to indicate the start of a turn and trigger the UI to become interactive again
+Called to pass drawn cards, may be used in dealing (feet could cause a problem)
 
-visibleCards
+**startOfTurn**
+
+Called to indicate the start of a turn and trigger the UI to become interactive again
+
+**visibleCards**
 * discard: the card on top of the discard pile
 * melds: an ordered list of player names and their cards
     * For example: `[(Helen, [Card1, Card2, Card3, ...]), (Miriam, [Card1, Card2, Card3, ...]), (Sheri, [])]`
