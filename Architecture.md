@@ -5,8 +5,16 @@
 **A note on terminology:** A **Client** is the client side program that is used by a single person to play the game, it has functions and does specific programmatic things. A **Player** is a person playing the game using a client, they take game and real world input actions like clicking a button or choosing a discard.
 
 #### Communications API documentation
+All communications are being done via PodSixNet (TODO: add link to their readme).
 * [Server to Client](Server_API)
+    * The server has a channel object representing each client
 * [Client to Server](Client_API)
+    * The client has a singleton Connection representing the server
+
+On both channels and connection objects data is passed in JSON format.
+* To go to the other side `Send(data)` is called.
+* Data arrives from the other side when `pump()` is called
+* Data from the other side appears as calls to `Network(self, data)` method, with `Network_actionType(self, data)` overriding when the data has a key called 'action' with a value of "actionType".
 
 ### Server components
 A quick list of the components is below, for full design see the [Server Design](Server_Design)
