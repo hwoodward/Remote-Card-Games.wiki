@@ -80,6 +80,7 @@ Things we will need to persist:
 #### Cards 
 1. has a character and a suit
 2. has a corresponding image for the client to display
+    1. "Designer" will choose visual design -- font, face cards, back.
 3. optionally:
     1. deck # (so we can give each deck a unique back)
 
@@ -89,5 +90,3 @@ Game and possibly number of users will define:
 1. number of decks
 1. include jokers?
 1. any other oddities?  (e.g. some games don't use a full deck).
-
-"Designer" will choose visual design -- font, face cards, back.  Does back depend on deck# ?
