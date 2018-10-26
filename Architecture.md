@@ -84,8 +84,6 @@ Things we will need to persist:
 3. optionally:
     1. deck # (so we can give each deck a unique back)
 
-Each card has unique:: deck #, card number (1-13 + J) and suit.
-
 Game and possibly number of users will define:
 1. number of decks
 1. include jokers?
