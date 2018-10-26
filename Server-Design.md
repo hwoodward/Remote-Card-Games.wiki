@@ -1,6 +1,13 @@
 ## Server design
 This defines the objects a server uses to track its state and the methods the server uses to run a game.
 
+### A 'active game' flag
+Needs to swap between accepting new players and being in the midst of a game. Starting a game should trigger some setup actions such as building the draw pile and dealing, and then the turn cycle should begin.
+
+During gameplay:
+* Should refuse new Clients attempts to connect with an error message
+* Should log and report errors when clients in the game disconnect (exact behavior may need to be handled by the rules)
+
 
 #### The Draw Pile
 * Set up at the start of the game
