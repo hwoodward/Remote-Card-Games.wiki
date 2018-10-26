@@ -5,6 +5,14 @@
 ## Overview
 
 Note: someone should probably split this up into a few more pages.
+#### Model for cards 
+Each card has unique:: deck #, card number (1-13 + J) and suit.
+Game and possibly number of users will define:
+1. number of decks
+1. include jokers?
+1. any other oddities?  (e.g. some games don't use a full deck).
+
+"Designer" will choose visual design -- font, face cards, back.  Does back depend on deck# ?
 
 #### Communications API documentation
 * Server to Client - TODO
