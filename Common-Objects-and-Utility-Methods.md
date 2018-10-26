@@ -17,4 +17,5 @@ Specifies:
     1. might specify how many decks to include as well
 1. Behavior if the draw pile runs out
 1. How to check if a meld is valid (a client does the check but this has the rules)
+    1. this may rely on defining which cards fall into special categories, like wilds and threes in hand  foot.
 1. The conditions under which a player can pick up the pile
