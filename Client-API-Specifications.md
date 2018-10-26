@@ -6,7 +6,8 @@ API calls are passed on a connection between the server and client using JSON fo
 Format of this doc:
 > **value for the action key**
 > * other data to include in the json (in key - value pairs)
->notes on call use
+>
+> Notes on call use
 
 **newCards**
 * cards: list of cards to add to hand
