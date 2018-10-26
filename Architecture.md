@@ -4,17 +4,27 @@
 
 ## Overview
 
-#### Communications APIs
-* [Server to Player](Architecture_communications#Server_to_Player)
-* [Player to Server](Architecture_communications#Player_to_Server)
+Note: someone should probably split this up into a few more pages.
+
+#### Communications API documentation
+* Server to Player
+* Player to Server
+
+### What the Server tracks
 
 #### The Draw Pile - 'deck'
-* Configurability
-* Shuffling
-* Drawing
-* What happens if it runs out
+* Server sets one up at the start of the game
+1. Takes in some configuration about how many decks to get what cards
+2. Generates a randomly shuffled Stack data structure of cards
+3. Pops off cards for draws
 
-#### Player hand tracking
-not yet designed fully
+#### The Discard pile
+* Server sets one up at the start of the game
+1. Tracked as a Stack data structure of 'cards'
+2. Cards pushed on when discarded
+3. When pile is picked up cards are popped off
 
-#### Checking meld validity
+
+### What the player tracks
+
+### Events that happen in a turn
