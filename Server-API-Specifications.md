@@ -4,11 +4,21 @@ This lists the calls the server knows how to receive. Any other calls will promp
 API calls are passed on a connection between the server and client using JSON format, so the name is specified in quotes in the code exactly as it appears here. The server knows what client it received a call from, so that is never needed in the data specification.
 
 Format of this doc:
-> Exmaple : data specification
->* notes on call use
+> **value for the action key**
+> * other data to include in the json (in key - value pairs)
+>
+> Notes on call use
 
-discard: NO DATA (for now,  later will be a card)
-* indicates a player has finished their turn, triggers activating the next client
+**discard**
+* cards: list of cards discarded (in case some games allow multiple)
 
-drawCards: NO DATA
-* prompts the server to return a list of cards from the draw pile (length specified by rules)
+Indicates a player has finished their turn (by discarding), triggers updating the visible cards and activating the next client
+
+**drawCards**
+
+Prompts the server to return a list of cards from the draw pile (length specified by rules)
+
+**addVisibleCards**
+* cards: list of cards to add to a player's part of the visible set
+
+Called when a player plays cards in front of them, triggers updating the visible set of cards for all clients
