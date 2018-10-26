@@ -1,2 +1,35 @@
 ## Server design
 This defines the objects a server uses to track its state and the methods the server uses to run a game.
+
+
+#### The Draw Pile
+* Set up at the start of the game
+1. Takes in configuration information to establish number of decks
+    1. what cards are in a deck (includes jokers? etc.)
+2. Generates a randomly shuffled Stack data structure of cards
+3. To Draw cards pops them off the Stack.
+    1. number of cards  to draw based on the game rules
+
+#### The Discard pile
+* Set up at the start of the game
+1. Tracked as a Stack data structure of 'cards'
+    1. Rules determine if its initially empty
+2. Cards pushed on when discarded
+3. When pile is picked up cards are popped off
+    1. Number popped off determined by rules
+    1. TODO: How to make sure players don't pick up the pile when it isn't big enough? (make an issue)
+
+#### Clients/Players and Turn order
+* Clients kept in an array during the game, and that is used for turn order
+* TODO: How do we order the array before game start? (make an issue) 
+    * Initially is probably just going to be order the connected in
+
+#### Scores from previous rounds
+Server needs to access it to broadcast the totals after each round, but maybe should be stored as part of the clients, and the server just gets it from each and then displays it temporarily?
+This is a late stage design, not super urgent to flesh out.
+
+#### Current Visible Cards
+* This is sent to all clients so players can see what others have played
+* Only the top card of the discard pile is sent
+
+#### TODO: add more information
