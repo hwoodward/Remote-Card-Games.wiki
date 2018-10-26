@@ -1,7 +1,7 @@
 ## Server design
 This defines the objects a server uses to track its state and the methods the server uses to run a game.
 
-### A 'active game' flag
+### Gameplay (vs Setup) flag
 Needs to swap between accepting new players and being in the midst of a game. Starting a game should trigger some setup actions such as building the draw pile and dealing, and then the turn cycle should begin.
 
 During gameplay:
