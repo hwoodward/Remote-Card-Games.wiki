@@ -87,4 +87,9 @@ Things we will need to persist:
 Game and possibly number of users will define:
 1. number of decks
 1. include jokers?
-1. any other oddities?  (e.g. some games don't use a full deck).
+1. point value of cards.
+1. any other oddities? <br>
+For example, in hand and foot:
+    1. threes cannot meld, 
+    1. twos and jokers are wild, 
+In other games not all cards are even present (they don't use a full deck).
