@@ -14,7 +14,7 @@ Note: someone should probably split this up into a few more pages.
 
 #### The Draw Pile - 'deck'
 * Server sets one up at the start of the game
-1. Takes in some configuration about how many decks to get what cards
+1. Takes in configuration information to establish number of decks and what cards are to be used in game.
 2. Generates a randomly shuffled Stack data structure of cards
 3. Pops off cards for draws
 
