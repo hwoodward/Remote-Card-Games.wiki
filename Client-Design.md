@@ -6,6 +6,8 @@ This defines the objects a client uses to track the state of the player it repre
 
 ### Active State
 Need to track when a client is active so a player doesn't go out of turn.
+* Do we need a more specific set of states - 'inactive, drawing, playing' to enforce drawing at the start of your turn?
+* Future question/issue - How should state be encoded in the rules for games where you can do things out of turn, like buying in liverpool?
 
 #### Hand (and Foot)
 client is responsible for tracking what cards a player currently has, and knowing when to go from hand to foot and when a player is actually out (vs going "Zephod")
