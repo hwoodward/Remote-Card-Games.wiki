@@ -6,9 +6,9 @@
 
 #### Communications API documentation
 All communications are being done via PodSixNet (TODO: add link to their readme).
-* [Server to Client](Server_API)
+* [Server to Client](Server-API-Specifications)
     * The server has a channel object representing each client
-* [Client to Server](Client_API)
+* [Client to Server](Client-API-Specifications)
     * The client has a singleton Connection representing the server
 
 On both channels and connection objects data is passed in JSON format.
