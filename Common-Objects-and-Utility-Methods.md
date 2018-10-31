@@ -10,7 +10,10 @@ These are objects and methods shared by the client and server. They are mostly b
 
 ### How to keep track of meld groups?
 We need a specified format for keeping groups together so we know which wilds are with what sets and can more easily tell if something is a canasta
-* Leaning towards just making a set of sets which python handles pretty smoothly
+* Leaning towards just making a set of sets which python handles pretty smoothly.
+_Comment: I (S) like the idea of having a set of sets -- so a player's board is a set made of meld sets._
+_However, a python set will eliminate duplicate items, so we should assign a deck # to cards, so that we don't accidentally eliminate cards when they're the same character and suit, but from different decks._
+_Update: H meant set as in collection, we could just use a list instead of a set object. We could even use a dictionary/map of lists where the id is the # of the cards in it._
 
 ### Game Rules
 Specify a lot of things that might change between games
