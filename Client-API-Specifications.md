@@ -9,12 +9,17 @@ Format of this doc:
 >
 > Notes on call use
 
+**turnOrder**
+* players: list of player names in turn order
+
+Update players on who is playing and what the turn order will be as players join at the start of the game
+
 **newCards**
 * cards: list of cards to add to hand
 
 Called to pass drawn cards, may be used in dealing (feet could cause a problem)
 
-**startOfTurn**
+**startTurn**
 
 Called to indicate the start of a turn and trigger the UI to become interactive again
 
