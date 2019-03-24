@@ -24,6 +24,9 @@ Called to pass drawn cards, may be used in dealing (feet could cause a problem)
 Called to indicate the start of a turn and trigger the UI to become interactive again
 
 **visibleCards**
-* discardPile: a tuple of the card on top of the discard pile and the length of the discard pile
 * melds: an ordered list of player names and their cards
     * For example: `[(Helen, [Card1, Card2, Card3, ...]), (Miriam, [Card1, Card2, Card3, ...]), (Sheri, [])]`
+
+**discardInfo**
+*topCard: the top visible card
+*size: the number of cards in the discard pile
