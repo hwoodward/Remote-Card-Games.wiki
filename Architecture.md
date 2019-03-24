@@ -25,17 +25,17 @@ Server sets one up at the start of the game and gives out cards when players dra
 * The Discard pile
 Server sets one up at the start of the game and adds cards when players discard, provides cards off the top when a player picks up the pile.
 
-* Clients and Turn order
+* Clients/Players and Turn order
 Keeps an array of clients and players take their turns in the order their clients appear in this array
 
-*Current set of visible cards
+* Current set of visible cards
 All the cards melded by each player and the top card of the discard pile are all broadcast to each player so they know whats going on in the game.
 
 ### Client components
 * Player name
 we want to use unique display names instead of ips to track players so we can see whose playing
 
-* Hand (and Foot)
+* Current hand
 client is responsible for tracking a player's private information (such as hand) and using it to determine things like when they have gone out.
 
 * Current visible cards for display
