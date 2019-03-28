@@ -5,17 +5,18 @@ These are objects and methods shared by the client and server. They are mostly b
 1. have a character and a suit
 2. have a corresponding image for the client to display
     1. "Designer" will choose visual design -- font, face cards, back.
-3. optionally:
+3. have utility methods including print, equality checking, and serialization
+4. optionally:
     1. deck # (so we can give each deck a unique back)
+This class also has static methods defining which cards go into a standard deck and a deck with jokers so that those lists can be combined by the server and shuffled to make a draw pile
 
 ### How to keep track of meld groups?
 We need a specified format for keeping groups together so we know which wilds are with what sets and can more easily tell if something is a canasta
-* Leaning towards just making a set of sets which python handles pretty smoothly.
-_Comment: I (S) like the idea of having a set of sets -- so a player's board is a set made of meld sets._
-_However, a python set will eliminate duplicate items, so we should assign a deck # to cards, so that we don't accidentally eliminate cards when they're the same character and suit, but from different decks._
-_Update: H meant set as in collection, we could just use a list instead of a set object. We could even use a dictionary/map of lists where the id is the # of the cards in it._
+* Current plan is to make a dictionary in python with an id for each grouping played (possibly representing the natural card in the set) followed by a list of the cards in the set in a shuffle-able order (so you can put red or black cards on top if you want and to allow for duplicates)
 
-### Game Rules
+_Comment: To allow reordering there has to be a sort of 'separate' tracking of the visible cards in both the client state tracker and the UI. This allows the UI version to be reordered. The issue is that reordering would be local and not propogated to all players under the current design (b/c the visible cards are sent to other players via the server which is told the visible cards by the client's state tracker) There are similar issues for player hand reordering requiring double tracking of the list, but that reordering is always meant to be local only._
+
+### Game Rules Class
 Specify a lot of things that might change between games
 
 Specifies:
@@ -25,4 +26,9 @@ Specifies:
 1. Behavior if the draw pile runs out
 1. How to check if a meld is valid (a client does the check but this has the rules)
     1. this may rely on defining which cards fall into special categories, like wilds and threes in hand  foot.
-1. The conditions under which a player can pick up the pile
+1. Number of cards to draw
+1. Any special draw options and when they are legal, such as picking up the pile 
+
+Goal is to make a sort of enum of the different rule sets for each game and have the server specify it to the clients at game start so everyone uses the same rules, allowing multiple games to be played via this interface eventually.
+
+Initially intend to just make a RuleSet that specifies hand and foot and then generalize and enumerate much later.
