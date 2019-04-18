@@ -16,68 +16,90 @@ On both channels and connection objects data is passed in JSON format.
 * Data arrives from the other side when `pump()` is called
 * Data from the other side appears as calls to `Network(self, data)` method, with `Network_actionType(self, data)` overriding when the data has a key called 'action' with a value of "actionType".
 
-### Server components
-A quick list of the components is below, for full design see the [Server Design](Server_Design)
+### Server State Information
+A quick list of the what the server tracks is below, for how the server does this see the [Server Design](Server_Design)
 
-* The Draw Pile
-Server sets one up at the start of the game and gives out cards when players draw
+The Draw and Discard Piles:
+* Both are set up at the start of the game. The server adds to the discard pile when discard actions are sent from clients and provides cards off the top of each pile in appropriate numbers when a client draws or picks up the pile
+    * If we implement liverpool we will have to track if a discard pile's top card is 'buyable', a consideration for later.
 
-* The Discard pile
-Server sets one up at the start of the game and adds cards when players discard, provides cards off the top when a player picks up the pile.
+Clients/Players and Turn order:
+* As clients connect they are added to a list of players and when the game is started they take their turns in the order of that list. To reshuffle the order they can disconnect and reconnect at the end of the list.
 
-* Clients/Players and Turn order
-Keeps an array of clients and players take their turns in the order their clients appear in this array
+Current set of visible cards:
+* Each player reports cards their visible cards to the server whenever they change. Whenever the top of the discard pile or a players reported cards change the server broadcasts the entire set to all clients.
+    * Debating separating the broadcast into 'discard pile' and 'played cards' since they change independently.
 
-* Current set of visible cards
-All the cards melded by each player and the top card of the discard pile are all broadcast to each player so they know whats going on in the game.
+### Client State Information
+This is just an enumeration of what the client tracks and checks. To see how the client keeps this state and handles the user interface and network communication see the [Client Design](Client_Design).
 
-### Client components
-* Player name
-we want to use unique display names instead of ips to track players so we can see whose playing
+Player name:
+* On connection a client prompts the user for a display name instead of using numbers or ip addresses. These are not required to be unique, but are more useful if they are.
 
-* Current hand
-client is responsible for tracking a player's private information (such as hand) and using it to determine things like when they have gone out.
+Current hand:
+* The client tracks the contents of a player's hand (and any other secret information in the game) and doesn't report it to the server. This information is used for rules checks on things like going out, scoring, and the legality of certain actions.
 
-* Current visible cards for display
-provided by server, but needs to be kept in memory for display
+Current visible cards for display:
+* The client tracks its own played cards and reports them to the server in whole (instead of trying to report deltas). Considered not keeping the full set of played cards as state and just passing to UI but for some games that we want to implement later (liverpool) that information is part of rules checking.
 
-* Player's Melds
-client is in charge of enforcing the rules on all melds a player makes before reporting them to the server
+Rule enforecment:
+* The client uses the ruleset (from the common code) to check all player actions before sending them to the server. This includes checking that melds consist of a legal set of cards and meet any points requirements for initial melds as well as only performing one draw action, discarding the correct number of cards, and only playing cards that are actually in your hand. The UI should prevent things like playing cards not in your hand, but the client checks anyway.
 
 ### Events that happen in a turn
 None of these actions are implemented and none of the communications are defined in the API
 1. draw or pick up the pile (second requires verifying you can)
-    1. client determines if they want to and can pick up the pile
-    2. asks server for new cards appropriately
-    3. if pile was picked up client must enforce the required meld actually being played
-2. player makes a valid meld (optional)
-    1. client enforces validity of meld
-    2. client reports melds as they are made to the server, once reported melds are permanent
-    3. server shares updated set of melds/visible cards to all players
+    1. client confirms action is legal
+        1. if it is not they error and the player picks another option (as with all 'client confirms' cases in this outline)
+    2. client sends action to the server
+    3. server responds with relevant cards
+    4. if the player was required to perform a meld to do that action (such as when picking up the pile) the client immediately performs the action in the way the player submitted when proving the action was legal and sends the visible card update to the server
+2. player makes valid meld(s) (optional)
+    1. client enforces validity of meld (player has cards, cards meet grouping requirements, meld meets any points requirements)
+    2. client reports updated set of played cards to the server (after each meld action by the player whole updated set is reported)
+    3. server broadcasts updated set of visible cards to all players
 3. player discards
-    1. client reports card choice to the server
-    2. server shares update to the visible discard to all players
-4. next player's client becomes active
+    1. client confirms discard is legal
+    1. client reports discard action to server
+    2. server broadcasts updated discard pile to all players
+4. turn transition
     1. client automatically becomes inactive after discarding
     2. server prompts client of next player to become active
 
 ### Setup for a round
+1. Server notifies clients which round this is
+    1. Clients save this state for rules checking
+1. Server constructs and shuffles appropriate deck
+1. Server deals cards to players from deck
+    1. For Hand and Foot Server deals twice and clients prompt players to select a hand.
+1. Server tells first client to start its turn.
+    * First player is based on round number so it rotates as if dealer was rotating
 
 ### End of a round
+1. A client notifies the server a player has ended the round
+1. Server broadcasts round end
+1. All clients report scores for the round
+1. Server broadcasts scores for round and overall total scores
+1. Server increments round counter and checks for game over.
+    1. If game is over broadcasts that
+    1. If game is not over waits to be prompted to start next round
 
 ### Persisting between rounds so games can be resumed
 Late stage feature - not a priority right now at all
 
 Things we will need to persist:
-* Player names
+* Game identifier so that the right game can be selected to restart
+* Player identifiers so that people can get in the correct order on restarting
 * Turn order
-* Next dealer
+* Round number
 * Scores
-* next round number
 
-### Helper types used to pass data around
-* Cards
-holder object which is passed around to represent cards (specific enough to translate to an image)
+### Common code that isn't inherently part of the client or server
+Cards:
+* holder object which is passed around to represent cards (specific enough to translate to an image)
 
-* Rules
-this specifies all the information that might be different between games and has lots of helper functions that take in a set of cards. Things like checking if a meld is valid and computing scores.
+RuleSet:
+* this specifies all the information that might be different between games (like liverpool or hand and foot)
+* has an identifier and summary that the server uses to allow game selection on launch and sends to the clients
+* has information on number of rounds, deck composition for each round, and what to deal to players for the server to do setup
+* contains helpers that allow the client to rule check what actions are options at all in a turn (types of draws, how many times you can play, etc)
+* contains helpers that allow a client to check that actions are being taken with legal options (meld legality, picking up the pile, etc.)
