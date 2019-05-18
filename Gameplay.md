@@ -18,7 +18,7 @@ The object is to get as many points as possible.<br>
 * The player to the left of the dealer draws two cards. 
 * To gather points, the player must meld cards.  
 
-To meld a player places sets consisting of three or more cards of a single rank (_e.g._ 4-4-4 or 4-4-2 where the 2 is wild) on the board (Others sometimes refer to _sets_ as _melds_). There must always be more natural cards than wild cards (2's and jokers) in any set. A player can only play one set of any given rank, but can add to an existing set whenever it is their turn.  3's cannot be melded, and one cannot create a set solely of wild cards.
+To meld a player places sets consisting of three or more cards of a single rank (_e.g._ 4-4-4 or 4-4-2 where the 2 is wild) on their board (Others sometimes refer to _sets_ as _melds_). There must always be more natural cards than wild cards (2's and jokers) in any set. A player can only play one set of any given rank, but can add to one of their own existing sets on their turn.  3's cannot be melded, and one cannot create a set solely of wild cards.
 In order to meld, the player must have a minimum point count down on the board at the end of their turn.  **The required point count increases with each round (50, 90, 120, 150 pts for rounds 1,2,3,4).**  
 * To end the turn, the player discards one card on top of the pile, and it is the turn of the player to their left.*
 
