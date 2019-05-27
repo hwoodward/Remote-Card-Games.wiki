@@ -38,7 +38,7 @@ The round ends when a player has played all of their hand and foot, and has both
 
 ### Special Cards and Scoring
 
-* Cards played on the board count in the player's favor, those in her hand or foot count against her.<br>
+* Cards played on the player's board count in the player's favor, those in her hand or foot count against her.<br>
 Card values (including special cards):
 * Jokers - wild -- worth 50 points
 * 2's - wild -- worth 20 points
@@ -47,7 +47,7 @@ Card values (including special cards):
 * Aces -- worth 15 points<br>
 **3's cannot be played (can only be discarded)**
 * black 3's worth 0 points, 
-* red 3's worth 400 points.<br>
+* red 3's worth 500 points.<br>
 Canistas (collections of 7 or more cards of the same rank) 
 * 'clean' (no wild cards) are worth 500 points
 * 'dirty' (canistas with wild cards) are worth 300 points.<br>
