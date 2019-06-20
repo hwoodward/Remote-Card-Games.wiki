@@ -16,7 +16,7 @@ On both channels and connection objects data is passed in JSON format.
 * Data arrives from the other side when `pump()` is called
 * Data from the other side appears as calls to `Network(self, data)` method, with `Network_actionType(self, data)` overriding when the data has a key called 'action' with a value of "actionType".
 
-### Server State Information
+### Server Owned Information
 A quick list of the what the server tracks is below, for how the server does this see the [Server Design](Server_Design)
 
 The Draw and Discard Piles:
@@ -30,7 +30,7 @@ Current set of visible cards:
 * Each player reports cards their visible cards to the server whenever they change. Whenever the top of the discard pile or a players reported cards change the server broadcasts the entire set to all clients.
     * Debating separating the broadcast into 'discard pile' and 'played cards' since they change independently.
 
-### Client State Information
+### Client Owned Information
 This is just an enumeration of what the client tracks and checks. To see how the client keeps this state and handles the user interface and network communication see the [Client Design](Client_Design).
 
 Player name:
@@ -42,10 +42,10 @@ Current hand:
 Current visible cards for display:
 * The client tracks its own played cards and reports them to the server in whole (instead of trying to report deltas). Considered not keeping the full set of played cards as state and just passing to UI but for some games that we want to implement later (liverpool) that information is part of rules checking.
 
-Rule enforecment:
+###Rule enforecment:
 * The client uses the ruleset (from the common code) to check all player actions before sending them to the server. This includes checking that melds consist of a legal set of cards and meet any points requirements for initial melds as well as only performing one draw action, discarding the correct number of cards, and only playing cards that are actually in your hand. The UI should prevent things like playing cards not in your hand, but the client checks anyway.
 
-### Events that happen in a turn
+#### Events that happen in a turn
 _Note: We are designing first for Hand and Foot, which is a draw/meld game, with the hope to extend towards rummy games like Liverpool. Other game styles, which do not fit the outline below are too far out to plan for right now._
 
 None of these actions are implemented and none of the communications are defined in the API
