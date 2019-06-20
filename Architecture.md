@@ -46,6 +46,8 @@ Rule enforecment:
 * The client uses the ruleset (from the common code) to check all player actions before sending them to the server. This includes checking that melds consist of a legal set of cards and meet any points requirements for initial melds as well as only performing one draw action, discarding the correct number of cards, and only playing cards that are actually in your hand. The UI should prevent things like playing cards not in your hand, but the client checks anyway.
 
 ### Events that happen in a turn
+_Note: We are designing first for Hand and Foot, which is a draw/meld game, with the hope to extend towards rummy games like Liverpool. Other game styles, which do not fit the outline below are too far out to plan for right now._
+
 None of these actions are implemented and none of the communications are defined in the API
 1. draw or pick up the pile (second requires verifying you can)
     1. client confirms action is legal
