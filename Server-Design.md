@@ -67,4 +67,4 @@ This is far enough out that a full design isn't needed and its unimplemented but
 
 #### Current Visible Cards
 * This is sent to all clients so players can see what others have played
-* Only the top card of the discard pile is sent
+* It also includes all other public information about each player, such as hand size and if they are in their foot
