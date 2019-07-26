@@ -1,5 +1,9 @@
 ## Client Design
-This defines the objects a client uses to track the state of the player it represents and the methods it uses to let them play the game.
+The client design is diagramed below (this is also stored in the codebase). We have also elaborated on how these components interact and what they each do.
+
+![Diagram available in the code base](https://github.com/hwoodward/Remote-Card-Games/blob/diagrams/diagrams/Client%20Diagram.png)
+
+# WIP this page is not finished being updated, the notes below are still largely correct but are incomplete as of right now
 
 ### Player name
 * we want to use unique display names instead of IPs to track players so we can see whose playing
