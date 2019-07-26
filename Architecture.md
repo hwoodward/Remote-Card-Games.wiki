@@ -20,15 +20,14 @@ On both channels and connection objects data is passed in JSON format.
 A quick list of the what the server tracks is below, for how the server does this see the [Server Design](Server_Design)
 
 The Draw and Discard Piles:
-* Both are set up at the start of the game. The server adds to the discard pile when discard actions are sent from clients and provides cards off the top of each pile in appropriate numbers when a client draws or picks up the pile
+* Both are set up at the start of the game. The server tracks the full contents of both and provides cards off the top of each pile in appropriate numbers when a client draws or picks up the pile. On each player discard the client reports the new card for the discard pile and the server sends out updated information on the pile to all clients (size and top card).    
     * If we implement liverpool we will have to track if a discard pile's top card is 'buyable', a consideration for later.
 
 Clients/Players and Turn order:
 * As clients connect they are added to a list of players and when the game is started they take their turns in the order of that list. To reshuffle the order they can disconnect and reconnect at the end of the list.
 
 Current set of visible cards:
-* Each player reports cards their visible cards to the server whenever they change. Whenever the top of the discard pile or a players reported cards change the server broadcasts the entire set to all clients.
-    * Debating separating the broadcast into 'discard pile' and 'played cards' since they change independently.
+* Each client reports all the visible cards of a player to the server whenever a player plays new cards. When this happens server broadcasts the all the visible cards of every player set to all clients so they can update their UI.
 
 ### Client Owned Information
 This is just an enumeration of what the client tracks and checks. To see how the client keeps this state and handles the user interface and network communication see the [Client Design](Client_Design).
@@ -42,7 +41,7 @@ Current hand:
 Current visible cards for display:
 * The client tracks its own played cards and reports them to the server in whole (instead of trying to report deltas). Considered not keeping the full set of played cards as state and just passing to UI but for some games that we want to implement later (liverpool) that information is part of rules checking.
 
-###Rule enforecment:
+### Rule enforecment:
 * The client uses the ruleset (from the common code) to check all player actions before sending them to the server. This includes checking that melds consist of a legal set of cards and meet any points requirements for initial melds as well as only performing one draw action, discarding the correct number of cards, and only playing cards that are actually in your hand. The UI should prevent things like playing cards not in your hand, but the client checks anyway.
 
 #### Events that happen in a turn
