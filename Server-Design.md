@@ -3,11 +3,14 @@ The server design is diagramed below (this is also stored in the codebase). We h
 
 ![Diagram available in the code base](https://github.com/hwoodward/Remote-Card-Games/blob/diagrams/diagrams/Server%20Diagram.png)
 
+When launched the server is meant to be used for one game, and relaunched for each play. After the server is started players connect. For each player the server keeps a playerChannel that stores information specific to that player, as reported by the clients. When a client reports an action the appropriate playerChannel method is called. These methods update the PlayerChannel's information as needed and call the appropriate action method in the GameServer. The GameServer extends the ServerState class, which is largely just a data holder, with a number of action methods that update it's state and fetch data which is then broadcast in send methods.
+
+The server is launched on the remotely accessible machine all the players can reach by hostname. See [issue #11](https://github.com/hwoodward/Remote-Card-Games/issues/11) for how that will be done.
 
 ### Game Server specific components:
 
-#### Gameplay vs Setup states
-The server starts in a setup state, where it has been started (currently via commandline but eventually a web interface would be a good idea). In that state it allows players to connect and disconnect to get a good turn order. Gameplay starts when someone manually prompts the server to do so (there is an enhancement idea to start when all players indicate they are ready, resetting 'readies' on turn order changes).
+#### Gameplay vs Setup modes
+The server starts in a setup mode, where it has been started. In that mode it allows players to connect and disconnect to get a good turn order. Gameplay starts when all players are connected and the turn order is agreed upon. See [Issue #20](https://github.com/hwoodward/Remote-Card-Games/issues/20) for how we know to make that transition.
 
 During setup:
 * Accepts new player connections and adds them to the turn order at the end
@@ -57,9 +60,8 @@ Each player channel represents two things
 #### Name
 This is the display name provided by the player on connection. It is used to identify the player in broadcast messages.
 
-_Note: we don't enforce uniqueness on these names currently, there is an ordering guarantee to the broadcasts that puts same player first each time._ 
+_Note: we don't enforce uniqueness on these names currently, there is an ordering guarantee to the broadcasts that puts same player first each time. See [issue #21](https://github.com/hwoodward/Remote-Card-Games/issues/21) _ 
 
-Possible issue with note (TODO make an issue): If all the names are the same a client doesn't know which one is them without a complex comparison of visible cards. In general a client needs to skip displaying their own visible cards on broadcast, so they either need a unique name or to know where they are in the turn order.
 
 #### Scores from previous rounds
 The server will broadcast scores after each round and at game end.
