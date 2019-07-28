@@ -3,31 +3,58 @@ The client design is diagramed below (this is also stored in the codebase). We h
 
 ![Diagram available in the code base](https://github.com/hwoodward/Remote-Card-Games/blob/diagrams/diagrams/Client%20Diagram.png)
 
-# WIP this page is not finished being updated, the notes below are still largely correct but are incomplete as of right now
+The client is launched by each individual player on a machine they will play the game on. If several players are sharing a machine they each launch a client instance. The script run is RunClient.py (in the future we may look into making a non-commandline way to run this with the appropriate arguments).
+
+The client is mostly controlled by the Controller which contains the ClientState. The ClientState is responsible for tracking everything the client tracks, and performs all the rules checks, only allowing legal changes to its internal state. The controller contains the client state and all access to it goes through the controller. The controller also receives all messages from the server containing non-public information, such as draws, or requiring action, such as turn starts and round ends. 
+
+The handView renders the interactive portion of the UI. It contains a reference to the controller which it uses to request the current state for display and to submit actions from the player. It is re-rendered as part of the game loop b/c it needs to refetch the state each time and cannot do so while an action may be being done by the controller.
+
+The tableView is (currently) an independent component from the controller. It receives all messages from the server that contain public non-actionable information (such as visibleCards broadcasts) and displays that public information to the player via the non-interactive portion of the UI. Since it is incapable of altering the clientState it may re-render at will. 
+
+_Note: for rummy games where all visible cards are able to be played on by a player who has melded the table view may need to be changed so that it can report those broadcasts to the clientState and the clientState can use them for rule checking. Similarly for trick taking games, the public information of what suit was lead needs to go to the client state for rule-checking._
+
+
+## Client State
+The client state contains a number of internal objects described below. It also has 3 categories of methods.
+1. getters used to fetch information from the state to be passed on to the UI or server
+2. update methods called by the controller when the server reports a change
+3. action methods which handle the changes from a player initiated action. 
+    1. Action methods first confirm the legality of the action using the ruleset and throw an error if they are not allowed. 
+    2. If the rule check passes the method updates the state appropriately for the action and returns.
 
 ### Player name
-* we want to use unique display names instead of IPs to track players so we can see whose playing
+* we use display names instead of IPs to track players for ease of usability. The clientState remembers its own name so it can report it if needed, and for the UI to know it.
 
 ### Active State
-Need to track when a client is active so a player doesn't go out of turn.
-* Do we need a more specific set of states - 'inactive, drawing, playing' to enforce drawing at the start of your turn?
-* Future question/issue - How should state be encoded in the rules for games where you can do things out of turn, like buying in liverpool?
+The client is only active on its turn. Any actions taken while a client is not active are ignored. This vastly simplifies turn tracking. The client becomes active when prompted by the server that its turn has begun and sets itself to inactive when it submits is discard action.
 
 #### Hand (and Foot)
-client is responsible for tracking what cards a player currently has, and knowing when to go from hand to foot and when a player is actually out (vs going "Zephod")
+The client state is responsible for tracking what cards a player currently has, which it keeps in a list it updates as needed. When this list goes to zero as part of a play or discard action the client checks for any special events, such as going out or getting into their foot. When a player gets into their foot their foot becomes their hand and is tracked here. 
 
-#### Current visible cards for display
-* The server tracks all the visible cards - but the client has to keep the most recent set sent to them in memory to display
-* a client also needs to send the server their melds
-    * TODO: should a client keep the set of its own melded cards internally or should it just work off the servers set, sending 'deltas' when it makes a meld? (make an issue?)
+TODO: open an issue for how to save a players foot.
+_Notes: As a step in development we may make the player be dealt a single hand (instead of choosing between two at the start of a round) and then be dealt a new 11 card hand from the deck on reaching their foot._
 
 #### Player's Melded cards
-client is in charge of enforcing the rules on all melds a player makes before reporting them to the server
+The client state keeps the full set of melded cards for that player (at least in hand and foot) so that it can perform rule checks for new melds.
 
-#### Draw options and Discard pile enforcement
-* The client needs to determine when a player has the option to pick up the pile
-    * how to save the possibly complex rules (see common objects for rules to start this discussion)
-    * are there enough cards (see server for notes about how to know)
-    * For hand and foot (& canasta) the client needs to check that a player can generate a valid meld using the top of the discard pile
-        1 Need to let the player select the cards they would use and actually confirm validity (private or public display, how to store it so that we know what to pick back up if anything)
-        1 Need to enforce actually playing the meld checked
+#### Current top of the discard pile
+The clientState includes information about the discard pile for rule-checking picking up the pile. This is the information in the discard broadcast in the clientAPI, and contains the top card and size of the pile.
+
+## Controller
+The controller has two basic types of methods:
+1. clientAPI calls from the server
+    * The appropriate clientState update method is called after any necessary parsing
+2. PlayerActions are methods called by the handView (the interactive UI) on a player action
+    * First the controller tries to update the state with the appropriate action method
+    * If the state updates without error the controller then sends the appropriate serverAPI message about the action
+
+The controller has no internal objects beyond the clientState
+
+## UI information
+The tableView is non-interactive.
+The handView is interactive.
+
+The handView has access to the controller to submit actions and request state for display
+
+The tableView currently does not have access to the controller however it may need to be granted access to perform update calls to implement rummy games (although it would still be non-interactive). It could also theoretically be removed and a single UI could handle both, which would move the full set of visible cards into the clientState.
+TODO: at some point an issue for this should be opened.
