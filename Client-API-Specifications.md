@@ -25,7 +25,7 @@ Called to indicate the start of a turn and trigger the UI to become interactive 
 
 **visibleCards**
 * melds: an ordered list of player names and their cards
-    * For example: `[(Helen, [[Card1, Card2, Card3], [Card4, Card5, Card6, Card7], ...]), (Miriam, [[Card1, Card2, Card3, Card4, Card5]]), (Sheri, [])]`
+    * See [Issue #22](https://github.com/hwoodward/Remote-Card-Games/issues/22) and the segment in commonCode for how we intend to track meld groups.
 * public info: an ordered list of players and their other public information. This includes hand size, and any other information in the list would be game specific. (For hand and foot, a boolean indicator if the player is in their foot.)
     * For a hand and foot example: `[(Helen, [10, true]), (Miriam, [15, false]), (Sheri, [20, false])]`
 
