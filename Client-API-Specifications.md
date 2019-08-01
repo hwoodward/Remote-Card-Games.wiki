@@ -24,9 +24,9 @@ Called to pass drawn cards, may be used in dealing (feet could cause a problem)
 Called to indicate the start of a turn and trigger the UI to become interactive again
 
 **visibleCards**
-* melds: an ordered list of player names and their cards
+* meld_cards: an ordered list of player names and their cards
     * See [Issue #22](https://github.com/hwoodward/Remote-Card-Games/issues/22) and the segment in commonCode for how we intend to track meld groups.
-* public info: an ordered list of players and their other public information. This includes hand size, and any other information in the list would be game specific. (For hand and foot, a boolean indicator if the player is in their foot.)
+* public_info: an ordered list of players and their other public information. This includes hand size, and any other information in the list would be game specific. (For hand and foot, a boolean indicator if the player is in their foot.)
     * For a hand and foot example: `[(Helen, [10, true]), (Miriam, [15, false]), (Sheri, [20, false])]`
 
 **discardInfo**
