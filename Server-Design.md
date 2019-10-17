@@ -1,7 +1,7 @@
 ## Server design
 The server design is diagramed below (this is also stored in the codebase). We have also elaborated on how these components interact.
 
-![Diagram available in the code base](https://github.com/hwoodward/Remote-Card-Games/blob/diagrams/diagrams/Server%20Diagram.png)
+![Diagram available in the code base](https://github.com/hwoodward/Remote-Card-Games/blob/master/diagrams/Server%20Diagram.png)
 
 When launched the server is meant to be used for one game, and relaunched for each play. After the server is started players connect. For each player the server keeps a playerChannel that stores information specific to that player, as reported by the clients. When a client reports an action the appropriate playerChannel method is called. These methods update the PlayerChannel's information as needed and call the appropriate action method in the GameServer. The GameServer extends the ServerState class, which is largely just a data holder, with a number of action methods that update it's state and fetch data which is then broadcast in send methods.
 
