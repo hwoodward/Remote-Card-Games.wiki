@@ -1,7 +1,7 @@
 ## Client Design
 The client design is diagramed below (this is also stored in the codebase). We have also elaborated on how these components interact and what they each do.
 
-![Diagram available in the code base](https://github.com/hwoodward/Remote-Card-Games/blob/diagrams/diagrams/Client%20Diagram.png)
+![Diagram available in the code base](https://github.com/hwoodward/Remote-Card-Games/blob/master/diagrams/Client%20Diagram.png)
 
 The client is launched by each individual player on a machine they will play the game on. If several players are sharing a machine they each launch a client instance. The script run is RunClient.py (in the future we may look into making a non-commandline way to run this with the appropriate arguments).
 
