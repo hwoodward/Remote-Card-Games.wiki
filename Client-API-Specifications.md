@@ -19,6 +19,11 @@ Update players on who is playing and what the turn order will be as players join
 
 Called to pass drawn cards, may be used in dealing (feet could cause a problem)
 
+**deal**
+* hands: list of hands dealt to the player (hands are lists of cards as in newCards)
+
+Called to provide dealt hand(s) at the start of a round.
+
 **startTurn**
 
 Called to indicate the start of a turn and trigger the UI to become interactive again
