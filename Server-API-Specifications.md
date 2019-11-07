@@ -18,8 +18,8 @@ Indicates a player has finished their turn (by discarding), triggers updating th
 
 Prompts the server to return a list of cards from the draw pile (length specified by rules)
 
-**updatePublicInfo**
+**publicInfo**
 * visible_cards: list of cards to add to a player's part of the visible set
-* hand_status: list of other public information about the player. Order of information in the list specified by the ruleset
+* hand_status: list of other public information about the player. Order of information in the list hard coded (see clientAPI for ordering)
 
-Called when a player plays cards in front of them, triggers updating the visible set of cards for all clients
+Updates the players public information after it changes, this information is never deserialized on the server side, but simply rebroadcast all public information to all players immediately.
