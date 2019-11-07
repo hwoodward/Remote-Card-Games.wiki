@@ -29,10 +29,12 @@ Called to provide dealt hand(s) at the start of a round.
 Called to indicate the start of a turn and trigger the UI to become interactive again
 
 **publicInfo**
-* visible_cards: an ordered list of player names and their cards
-    * See [Issue #22](https://github.com/hwoodward/Remote-Card-Games/issues/22) and the segment in commonCode for how we intend to track meld groups.
-* hand_stats: an ordered list of players and their other public information. This includes hand size, and any other information in the list would be game specific. (For hand and foot, a boolean indicator if the player is in their foot.)
-    * For a hand and foot example: `[(Helen, [10, true]), (Miriam, [15, false]), (Sheri, [20, false])]`
+* player_names: a list of player names in turn order (first dealer first).
+* visible_cards: an ordered list of played cards for each player
+    * See [Issue #22](https://github.com/hwoodward/Remote-Card-Games/issues/22) and the segment in commonCode for how we track groups of cards.
+* hand_status: an ordered list of players other public information. This is, in order: the turn phase of the player, and the number of hands after this the player has left (for hand and foot type games).
+
+This is lists of public information for the UI to display, each type of information is separate but provided in turn order.
 
 **discardInfo**
 * topCard: the top visible card
