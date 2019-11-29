@@ -29,10 +29,7 @@ The client state contains a number of internal objects described below. It also 
 The client is only active on its turn. Any actions taken while a client is not active are ignored. This vastly simplifies turn tracking. The client becomes active when prompted by the server that its turn has begun and sets itself to inactive when it submits is discard action.
 
 #### Hand (and Foot)
-The client state is responsible for tracking what cards a player currently has, which it keeps in a list it updates as needed. When this list goes to zero as part of a play or discard action the client checks for any special events, such as going out or getting into their foot. When a player gets into their foot their foot becomes their hand and is tracked here. 
-
-TODO: open an issue for how to save a players foot.
-_Notes: As a step in development we may make the player be dealt a single hand (instead of choosing between two at the start of a round) and then be dealt a new 11 card hand from the deck on reaching their foot._
+The client state is responsible for tracking what cards a player currently has, which it keeps in a list it updates as needed. When this list goes to zero as part of a play or discard action the client checks for any special events, such as going out or getting into their foot. When a player gets into their foot their foot becomes their hand and is tracked here. Feet (extra hands to play through) are received on initial deal and stored in a list in the client state.
 
 #### Player's Melded cards
 The client state keeps the full set of melded cards for that player (at least in hand and foot) so that it can perform rule checks for new melds.
