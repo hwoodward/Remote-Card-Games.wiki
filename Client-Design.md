@@ -14,7 +14,7 @@ The tableView is (currently) an independent component from the controller. It re
 _Note: for rummy games where all visible cards are able to be played on by a player who has melded the table view may need to be changed so that it can report those broadcasts to the clientState and the clientState can use them for rule checking. Similarly for trick taking games, the public information of what suit was lead needs to go to the client state for rule-checking._
 
 
-## Client State
+### Client State
 The client state contains a number of internal objects described below. It also has 3 categories of methods.
 1. getters used to fetch information from the state to be passed on to the UI or server
 2. update methods called by the controller when the server reports a change
@@ -22,11 +22,12 @@ The client state contains a number of internal objects described below. It also 
     1. Action methods first confirm the legality of the action using the ruleset and throw an error if they are not allowed. 
     2. If the rule check passes the method updates the state appropriately for the action and returns.
 
-### Player name
-* we use display names instead of IPs to track players for ease of usability. The clientState remembers its own name so it can report it if needed, and for the UI to know it.
+#### Player name
+We use display names instead of IPs to identify players in the UI. The clientState remembers its own name so it can report it if needed, and for the UI to know it.
 
-### Active State
-The client is only active on its turn. Any actions taken while a client is not active are ignored. This vastly simplifies turn tracking. The client becomes active when prompted by the server that its turn has begun and sets itself to inactive when it submits is discard action.
+#### Turn Phase
+The client only allows actions on the player's turn. Any actions taken outside a turn or during the wrong turn phase are disallowed. The turn phases correspond to the parts of a turn outlined in the architecture document - getting new cards, playing cards/discarding, and not your turn. The client automatically transitions phases based on prompts from the server and player actions.
+_Note: the exact names of the turn phases will be hard coded in the client, and should be put here the same way for clarity._
 
 #### Hand (and Foot)
 The client state is responsible for tracking what cards a player currently has, which it keeps in a list it updates as needed. When this list goes to zero as part of a play or discard action the client checks for any special events, such as going out or getting into their foot. When a player gets into their foot their foot becomes their hand and is tracked here. Feet (extra hands to play through) are received on initial deal and stored in a list in the client state.
@@ -37,7 +38,7 @@ The client state keeps the full set of melded cards for that player (at least in
 #### Current top of the discard pile
 The clientState includes information about the discard pile for rule-checking picking up the pile. This is the information in the discard broadcast in the clientAPI, and contains the top card and size of the pile.
 
-## Controller
+### Controller
 The controller has two basic types of methods:
 1. clientAPI calls from the server
     * The appropriate clientState update method is called after any necessary parsing
@@ -47,7 +48,7 @@ The controller has two basic types of methods:
 
 The controller has no internal objects beyond the clientState
 
-## UI information
+### UI information
 The tableView is non-interactive.
 The handView is interactive.
 
