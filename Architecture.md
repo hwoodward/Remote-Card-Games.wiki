@@ -30,23 +30,14 @@ On both channels and connection objects data is passed in JSON format.
 #### Events that happen in a turn
 _Note: We are designing first for Hand and Foot, which is a draw/meld game, with the hope to extend towards rummy games like Liverpool. Other game styles, which do not fit the outline below are too far out to plan for right now._
 
-1. draw or pick up the pile
-    1. client confirms action is legal
-        1. if it is not they error and the player picks another option (as with all 'client confirms' cases in this outline)
-    2. client sends action to the server
-    3. server responds with relevant cards
-        1. if the player was required to perform a meld to do that action (such as when picking up the pile) the client immediately performs the action in the way the player submitted when proving the action was legal and sends the visible card update to the server
-2. player makes valid meld(s) (optional)
-    1. client enforces validity of meld (player has cards, cards meet grouping requirements, meld meets any points requirements)
-    2. client reports updated set of played cards to the server (after each meld action by the player whole updated set is reported)
-    3. server broadcasts updated set of visible cards to all players
-3. player discards
-    1. client confirms discard is legal
-    2. client reports discard action to server
-    3. server broadcasts updated discard pile to all players
-4. turn transition
-    1. client automatically becomes inactive after discarding
-    2. server prompts client of next player to become active
+1. Gain cards (once)
+    * Legality checks on whichever side has the correct information, with preference for the client side
+1. Play cards (repeatable)
+    * Client checks the legality of all plays
+1. Discard (once)
+    * Client checks legality and correct number of cards
+1. Next player's turn
+    * Server notifies next player to start on receiving discard (even an empty one) and client is responsible for disabling the player whose turn is over.
 
 ### Setup for a round
 1. Clients all indicate they are ready for the round
