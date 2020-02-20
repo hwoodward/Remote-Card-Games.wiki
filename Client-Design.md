@@ -25,15 +25,13 @@ The client state contains a number of internal objects described below. It also 
 #### Player name
 We use display names instead of IPs to identify players in the UI. The clientState remembers its own name so it can report it if needed, and for the UI to know it.
 
-#### Turn Phase
-The client only allows actions on the player's turn. Any actions taken outside a turn or during the wrong turn phase are disallowed. The turn phases correspond to the parts of a turn outlined in the architecture document - getting new cards, playing cards/discarding, and not your turn. The client automatically transitions phases based on prompts from the server and player actions.
-_Note: the exact names of the turn phases will be hard coded in the client, and should be put here the same way for clarity._
-
 #### Hand (and Foot)
 The client state is responsible for tracking what cards a player currently has, which it keeps in a list it updates as needed. When this list goes to zero as part of a play or discard action the client checks for any special events, such as going out or getting into their foot. When a player gets into their foot their foot becomes their hand and is tracked here. Feet (extra hands to play through) are received on initial deal and stored in a list in the client state.
 
 #### Player's Melded cards
 The client state keeps the full set of melded cards for that player (at least in hand and foot) so that it can perform rule checks for new melds.
+
+Format for storing these is a dictionary. The keys represent the groups of played cards and the values are a list of cards (not a set to allow duplicate cards) that are played in that group.
 
 #### Current top of the discard pile
 The clientState includes information about the discard pile for rule-checking picking up the pile. This is the information in the discard broadcast in the clientAPI, and contains the top card and size of the pile.
@@ -43,10 +41,37 @@ The controller has two basic types of methods:
 1. clientAPI calls from the server
     * The appropriate clientState update method is called after any necessary parsing
 2. PlayerActions are methods called by the handView (the interactive UI) on a player action
-    * First the controller tries to update the state with the appropriate action method
-    * If the state updates without error the controller then sends the appropriate serverAPI message about the action
+    1. First the controller checks basic turn phase and ignores illegal actions
+    1. If allowed the controller calls any corresponding state actions to perform the action
+    1. If the state updates without error (indicating it passed rules check) the controller updates the server
 
-The controller has no internal objects beyond the clientState
+The controller tracks information that is relevant to what action the player is taking - listed below.
+
+#### Turn Phase
+The client only allows actions on the player's turn. Any actions taken outside a turn or during the wrong turn phase are disallowed. The turn phases correspond to the parts of a turn outlined in the architecture document - getting new cards, playing cards/discarding, and not your turn. The client automatically transitions phases based on prompts from the server and player actions.
+
+The client has 4 phases it can be in:
+
+_inactive_
+
+It is not the player's turn. No game action may be taken beyond preparing cards for play later.
+
+_draw_
+
+The first phase of the player's turn. They can only take actions to acquire cards such as drawing.
+
+_play_
+
+The player may play cards as many times as desired. The client verifies each play's legality. They cannot draw again and may end their turn by discarding when done.
+
+_forcedAction_
+
+This is a special turn phase used to pause the player's actions while waiting for information from the server. We use it when the player has an action that can't be finished without server information, such as pick up the pile (which requires that we get the new cards from the server before we can make the required play using the top card). This stops the player from doing anything until the server information is returned, when the second part of the action is automatically completed.
+
+#### Prepared Cards
+This is a dictionary with the same format as played cards which stores the cards a player wants to play. This is passed to the client on play for rules checking and if legal the cards in prepared cards are moved from the hand to the played cards. The controller tracks these because they are transient and can be cleared easily.
+
+Prepared cards are prepared for play in a specific group and stored in a dictionary just like played cards with a group indicating key and a list of cards. When played the cards prepared in a given group go in the same group in played cards.
 
 ### UI information
 The tableView is non-interactive.
