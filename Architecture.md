@@ -49,22 +49,21 @@ _Note: We are designing first for Hand and Foot, which is a draw/meld game, with
     2. server prompts client of next player to become active
 
 ### Setup for a round
-1. Server notifies clients which round this is
-    1. Clients save this state for rules checking
-1. Server constructs and shuffles appropriate deck
-1. Server deals cards to players from deck
-    1. For Hand and Foot Server deals twice and clients prompt players to select a hand.
-1. Server tells first client to start its turn.
-    * First player is based on round number so it rotates as if dealer was rotating
+1. Clients all indicate they are ready for the round
+1. Server sets up for next round 
+    1. Checks for game over
+    1. Generates draw pile and deals
+        * Clients save dealt cards and round index to state
+    1. Server tells first client to start its turn.
+        * First player is based on round number so it rotates as if dealer was rotating
+1. Server tells clients to reset player ready so rounds won't auto-advance
 
 ### End of a round
-1. A client notifies the server a player has ended the round
+1. A client notifies the server a player has gone out
 1. Server broadcasts round end
 1. All clients report scores for the round
-1. Server broadcasts scores for round and overall total scores
-1. Server increments round counter and checks for game over.
-    1. If game is over broadcasts that
-    1. If game is not over waits to be prompted to start next round
+    1. When all reported the server broadcasts scores (both latest round and total)
+1. Server waits for clients to indicate ready to advance
 
 ### Persisting between rounds so games can be resumed
 Late stage feature - not a priority right now at all
