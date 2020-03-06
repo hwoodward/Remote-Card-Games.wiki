@@ -105,17 +105,3 @@ Current visible cards for display:
 ### Rule enforecment:
 * The client uses the ruleset (from the common code) to check all player actions before sending them to the server. This includes checking that melds consist of a legal set of cards and meet any points requirements for initial melds as well as only performing one draw action, discarding the correct number of cards, and only playing cards that are actually in your hand. The UI should prevent things like playing cards not in your hand, but the client checks anyway.
 
-## Creating Executable 
-
-* An executable can be created using pyinstaller (this has only been tested in a Windows environment).  
-
-To create the executable you need RunClient.spec (see note below) and the folder bundle_data (which contains the image and font files needed to run the program). 
-
-* To run pyinstaller:
-…\source> pyinstaller --onefile RunClient.py
-* Running pyinstaller will create an executable in the folder: "dist" 
-* Copy "bundle_data" into "dist" and "dist" will then contain all needed for someone else to run this program.  
-
-
-Note: After running pyinstaller lines 5 to 7 of the spec file which instruct the executable to look in bundle_data are removed from the spec file - so a copy of the original spec file is included (RunClient_withadded_filesinlines5to7.spec).
-
