@@ -52,32 +52,32 @@ The client only allows actions on the player's turn. Any actions taken outside a
 
 The client has 4 phases it can be in:
 
-_inactive_
-
+_inactive:_ 
 It is not the player's turn. No game action may be taken beyond preparing cards for play later.
 
-_draw_
-
+_draw:_ 
 The first phase of the player's turn. They can only take actions to acquire cards such as drawing.
 
-_play_
-
+_play:_ 
 The player may play cards as many times as desired. The client verifies each play's legality. They cannot draw again and may end their turn by discarding when done.
 
-_forcedAction_
-
+_forcedAction:_ 
 This is a special turn phase used to pause the player's actions while waiting for information from the server. We use it when the player has an action that can't be finished without server information, such as pick up the pile (which requires that we get the new cards from the server before we can make the required play using the top card). This stops the player from doing anything until the server information is returned, when the second part of the action is automatically completed.
 
 #### Prepared Cards
 This is a dictionary with the same format as played cards which stores the cards a player wants to play. This is passed to the client on play for rules checking and if legal the cards in prepared cards are moved from the hand to the played cards. The controller tracks these because they are transient and can be cleared easily.
 
 Prepared cards are prepared for play in a specific group and stored in a dictionary just like played cards with a group indicating key and a list of cards. When played the cards prepared in a given group go in the same group in played cards.
-
+ 
 ### UI information
-The tableView is non-interactive.
-The handView is interactive.
 
-The handView has access to the controller to submit actions and request state for display
+The UI was intentionally kept very simple. It has two primary elements -- the handView, which allows the player to see and manipulate their hand, and the tableView, which displays public information.
 
-The tableView currently does not have access to the controller however it may need to be granted access to perform update calls to implement rummy games (although it would still be non-interactive). It could also theoretically be removed and a single UI could handle both, which would move the full set of visible cards into the clientState.
-TODO: at some point an issue for this should be opened.
+The handView is interactive, and has access to the controller to submit actions and request state for display
+It includes:
+- A message with instructions that is displayed between rounds of play (this is game specific).
+- Your hand - wrapped cards (cards + image + status + location they're displayed). The controller only tracks the cards in the player's hand, but the UI needs an associated image for each card and it's location in the display.  It also needs to display each card's status.  The status can be neutral, selected (highlighted in green) or prepared (highlighted in blue).  Cards are selected/deselected by clicking on the associated image with the mouse.  Selected card's might be discarded, or become prepared by clicking on the appropriate buttons. Cards that have been prepared are played upon picking up the pile or clicking on the "Play prepared cards" buttons during the player's turn.  It need not be a player's turn for them to change their card status.  Helper functions for displaying and manipulating cards are found in 'HandManagement.py' and include methods to rescale the size of cards' images, should a hand become very large.  Cards return to their original size when the hand returns to the size it was at the beginning of the round.
+- Action buttons -- These are found 'HandAndFootButtons.py' and include ready to play (yes/no), draw, discard pile, discard, sort hand (by number and by status), prepare cards, and clear prepared cards.  Currently the buttons implemented are those of use for hand and foot. If other games are implemented they may need different or additional buttons, and the buttons would probably need to be arranged differently.  Therefore, this file is HandAndFoot specific.  For example, Liverpool would need a button to sort by suit, and buttons to control where cards were to be played.
+
+The tableView is non-interactive, and displays publicly available information.  It does not have access to the controller.   The current version is HandAndFoot specific -- it displays only sets, and highlights sets with 7 or more elements.
+For other games it may need to be granted access to the controller to perform update calls (e.g. when implementing rummy games). It could also theoretically be removed and a single UI could handle both the handView and tableView, which would move the full set of visible cards into the clientState.
