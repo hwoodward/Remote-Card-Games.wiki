@@ -50,10 +50,12 @@ _Rules to a version of Liverpool with slightly different rounds and scoring can 
  
 ## How to play in the app
 
-Like Hand and Foot, to draw click on the draw pile in the upper left corner.  
+On-line card manipulation is very similar to [Hand and Foot](https://github.com/hwoodward/Remote-Card-Games/wiki/Gameplay%3A-HandAndFoot)
+* Like Hand and Foot, to draw click on the draw pile in the upper left corner.  
 To discard select a single card using a mouse click and then click on the discard button twice.
+
 Unlike HandAndFoot, in Liverpool each player can play on any other player's board.  Therefore, to clarify which set or run a card is to be played on, to prepare cards for play, select the cards with a mouseclick, and then click on the appropriate button for a set or run (cards must be prepared one set or run at a time).  <br>
 If eligible to buy a card a note will appear in the space beneath the board.  If you wish to buy it, then type 'y' on the keyboard.  You will only have a few seconds to do this. <br>
-Wilds are usually assigned automatically-- the only time there is ambiguity in their placement is if they can be placed either High or Low on a run.  In this case you will see a note in the space beneath the board will ask if you wish to play high or low, respond by typing 'h' or 'l'.  While it's possible for the position of an Ace to also be ambiguous (e.g. if there is a run from 2 to King) it's sufficiently unlikely that the game simply automatically places the Ace below the 2.
+Wilds are usually assigned automatically-- the only time there is ambiguity in their placement is if they can be placed either High or Low on a run.  In this case when you try to play the prepared cards you will see a note in the space beneath the board will ask if you wish to play high or low. Respond by typing 'h' or 'l'.  While it's possible for the position of an Ace to also be ambiguous (e.g. if there is a run from 2 to King) it's sufficiently unlikely that the game simply automatically places the Ace below the 2.
 
 If a player drops out mid-round (after the cards have been dealt) then that players sets and runs will disappear, and the buttons associated with each players sets and runs might not be properly mapped to the remaining players.  It is best to take note of everyone's scores from previous rounds, quit the round and restart the game (this version of the software enables players to start the game at any round).
