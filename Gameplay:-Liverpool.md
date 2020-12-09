@@ -50,7 +50,7 @@ _Rules to a version of Liverpool with slightly different rounds and scoring can 
  
 ## How to play in the app
 
-On-line card manipulation is very similar to [Hand and Foot](https://github.com/hwoodward/Remote-Card-Games/wiki/Gameplay%3A-HandAndFoot)
+On-line card manipulation is very similar to [Hand and Foot](https://github.com/hwoodward/Remote-Card-Games/wiki/Gameplay:---HandAndFoot)
 * Like Hand and Foot, to draw click on the draw pile in the upper left corner.  
 To discard select a single card using a mouse click and then click on the discard button twice.
 
