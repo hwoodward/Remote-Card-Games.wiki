@@ -56,4 +56,14 @@ The player who goes out with both a clean and a dirty canista gets a 100 point b
 
 _Rules to a different version of Hand and Foot can be found [here](http://www.rummy-games.com/rules/hand-and-foot-canasta.html)._
  
-## How to play in the app
+## How to play in the app <br>
+
+* To draw click on the deck of cards (upper left). 
+* To select cards, drag the mouse over each card so it is highlighted, then click on the mouse. 
+* To discard select ONE card (using a mouse click) & double click on discard button. 
+* To prepare cards, first select them, then click on "prepare cards" button.  They will now be outlined in blue.  
+* Prepared cards cannot be selected, player must first clear the prepared cards using the appropriate button.
+* Wild cards values are designated upon being prepared. Use the keyboard to designate your them (use 0 for 10 and J, Q, or K for facecards).
+* To pick up discard **_prepare_** two matching cards in hand and click on discard pile.
+* Cumulative score will display beneath player's cards
+* When ready to start playing click on the YES button on the lower right
