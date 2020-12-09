@@ -9,7 +9,7 @@ The object is to get as many points as possible.<br>
 
 ### Set-up
 * Multiple decks are used for Hand and Foot -- the number of decks needed will depend on the number of players present, but expect to use at least four decks.
-* Each player is dealt two hands of 11 cards each.  Each player then looks at the bottom card of each hand (and only that card) and decides which set of 11 cards shall be the hand and which shall be the foot.  The player may then pick up their hand, but the foot is kept facedown until the player's hand is completely played.
+* Each player is dealt two hands of 11 cards each.  Each player then looks at the bottom card of each hand (and only that card) and decides which set of 11 cards shall be the hand and which shall be the foot _(this hand-selection feature is not yet implemented)_. The player may then pick up their hand, but the foot is kept facedown until the player's hand is completely played.
 * the draw pile is placed in the center of the table, once play begins discards will be placed beside it.
 
 
