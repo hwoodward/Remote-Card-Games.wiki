@@ -11,6 +11,8 @@ The object is to get as few points as possible.<br>
 * Each player is dealt a hand of 11 cards. 
 * the draw pile is placed on the table, once play begins discards will be placed beside it.
 
+* _In normal play the top card is flipped onto the discard pile before the first player starts their turn, but this has not yet been implemented in this software._
+
 
 ### The Play
 
@@ -42,7 +44,7 @@ Each round has a different meld requirement:
 * Two sets / One run
 * One set / Two runs
 * Three Runs <br>
-The final round has an additional requirement -- the player must meld all their cards at once, with NO discard.  This rule is not enforced by the software.
+The final round has an additional requirement -- the player must meld all their cards at once, with NO discard.  _**This rule is not enforced by the software.**_
 
 
 _Rules to a version of Liverpool with slightly different rounds and scoring can be found [here](http://www.rummy-games.com/rules/liverpool-rummy.html)._
