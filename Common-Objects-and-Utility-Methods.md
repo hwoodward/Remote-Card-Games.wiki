@@ -2,12 +2,14 @@
 These are objects and methods shared by the client and server. They are mostly basic components.
 
 ### Cards 
-1. have a number, a suit (written as a string) and a deck # (although jokers are not unique, card display in the gui is simplified when most cards are unique).
+1. have a number, a suit (written as a string) and a deck # (although jokers are not unique, card display in the gui is simplified when most cards are unique). 
     1. both jokers in a deck are numbered 0 and have none as a suit
+    1. cards also have a tempnumber -- for wild cards this may change, but for non-wild cards it will always be the same as the card's number.  The tempnumber is not included upon serialization and transmission to the server, but its value can be inferred from its location within the transmitted dictionary.
 2. number and suit correspond to a unique image for display purposes
     1. "Designer" will choose visual design. 
-3. have utility methods including fetching the card color, print/repr methods, equality checking, and serialization (into a tuple that podsixnet can send over the network properly)
-    1. These methods will be unit tested
+3. have utility methods including fetching the card color, print/repr methods, equality checking, and serialization (into a tuple that podsixnet can send over the network properly).
+
+    1. These methods will be unit tested.
 
 This class also has static methods defining which cards go into a standard deck and a deck with jokers so that those lists can be combined by the server and shuffled to make a draw pile
 
