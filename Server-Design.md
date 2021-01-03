@@ -26,21 +26,16 @@ During gameplay:
 
 ### Server State Components
 #### The Ruleset
-Currently we have not implemented a ruleset.
-You can see the common code notes for more information on the class itself.
-The server is told what ruleset is being used on startup (if there is more than one, initially we will probably only have 1 option).
-It reports the ruleset to clients so they use the same one.
+Currently we support HandAndFoot and Liverpool. **Currently it does not inform the clients of the ruleset.**
 
 #### The Draw Pile
-_Note: Currently the draw pile is set up on server start, but eventually it will be part of starting a round._
 1. The contents of the draw pile are determined by the ruleset in use.
 2. Generates a randomly shuffled Stack data structure of cards
-_3. Dealing, not yet implemented, would happen immediately after shuffling as part of round start as well_
-4. To Draw cards pops them off the Stack.
-    1. number of cards to draw based on the ruleset as well
+3. To Draw cards - pops them off the Stack.
+    1. number of cards to draw based on the ruleset as well.
+4. How to handle the draw pile running out is determined by the ruleset.
 
 #### The Discard pile
-_Note: Currently the discard pile is set up on server start, but eventually it will be handled as part of starting a round._
 1. Tracked as a Stack data structure of 'cards'
     1. ruleset will determine if it is initially empty or not
 2. Cards pushed on when discarded
@@ -58,14 +53,10 @@ Each player channel represents two things
     * The player information tracked is listed below
 
 #### Name
-This is the display name provided by the player on connection. It is used to identify the player in broadcast messages.
-
-_Note: we don't enforce uniqueness on these names currently, there is an ordering guarantee to the broadcasts that puts same player first each time. See [issue #21](https://github.com/hwoodward/Remote-Card-Games/issues/21) _ 
-
+This is the display name provided by the player on connection. It is used to identify the player in broadcast messages, and must be unique.  If two players request the same name then a name will be assigned to one or both.
 
 #### Scores from previous rounds
 The server will broadcast scores after each round and at game end.
-This is far enough out that a full design isn't needed and its unimplemented but the plan is to handle scores like visible cards - clients report them and the server aggregates them from the playerChannel list.
 
 #### Current Visible Cards
 * This is sent to all clients so players can see what others have played
