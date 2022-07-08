@@ -1,4 +1,4 @@
-* An executable can be created using pyinstaller (this has only been tested in a Windows environment).  
+* An executable of RunClient.py can be created using pyinstaller (this has only been tested in a Windows environment).  
 
 To create the executable you need RunClient.spec (see note below) and the folder bundle_data (which contains the image and font files needed to run the program). 
 
